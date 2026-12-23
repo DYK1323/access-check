@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>접속 시험</title>
+<style>body{font-family:sans-serif;color:#1b1f24;margin:0;padding:40px 20px;line-height:1.6}#r{font-size:30px;font-weight:700}li{font-size:14px}</style></head>
+<body><div id="r">확인 중</div><ol id="l"></ol>
+<script>
+var U='https://script.google.com/macros/s/AKfycbw2xgbM13ZM-9gYNbIhCgcp8n_rrP8WISSJBqRykqoSOCIkjbJEIKKvDsnOQN4pmrc/exec',ok=0,N=5,L=document.getElementById('l'),R=document.getElementById('r');
+function log(t){var e=document.createElement('li');e.textContent=t;L.appendChild(e);}
+(function go(i){
+  if(i===N){R.textContent=(ok===N?'열림':'실패')+' ('+N+'번 중 '+ok+'번 성공)';return;}
+  var t=Date.now();
+  fetch(U,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},body:'{}'}).then(function(r){return r.json();}).then(function(d){
+    if(d.ok)ok++;log(d.msg+' '+(Date.now()-t)+'ms');go(i+1);
+  }).catch(function(e){log('오류: '+e.message);go(i+1);});
+})(0);
+</script></body></html>
